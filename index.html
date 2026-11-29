@@ -82,7 +82,9 @@
 
   /* hero */
   .hero{padding-top:var(--s7);padding-bottom:var(--s8)}
-  .hero h1{grid-column:1/11}
+  .hero h1{grid-column:1/7;text-wrap:balance;font-size:88px;line-height:88px}
+  @media (max-width:1200px){.hero h1{font-size:72px;line-height:76px}}
+  @media (max-width:1000px){.hero h1{font-size:var(--t-h1);line-height:var(--lh-h1)}}
   .hero .row2{grid-column:1/13;display:grid;grid-template-columns:subgrid;margin-top:var(--s5);align-items:start}
   .hero .lead-c{grid-column:1/5}
   .hero .lead-c .tlink{margin-top:0}
@@ -307,7 +309,7 @@
   h1,.h1{font-weight:500;letter-spacing:-.047em}
   .hero{padding-top:160px;padding-bottom:0}
   .hero .row2{margin-top:96px}
-  .hero .lead-c{grid-column:1/9}.hero .pills{grid-column:10/13;align-self:start}
+  .hero .lead-c{grid-column:1/7}.hero .pills{grid-column:10/13;align-self:start}
   .hero-lead{font-size:32px;font-weight:400;line-height:40px;letter-spacing:-.03em;max-width:36ch;color:var(--ink)}
   .hero-sub{margin-top:var(--s2);font-size:20px;line-height:28px;color:var(--ink-soft)}
   .btn.sky{background:var(--sky);border-color:var(--sky);color:var(--ink)}
@@ -416,12 +418,12 @@
 
 <main id="main">
   <section class="wrap grid hero" id="top" aria-labelledby="h1">
-    <h1 id="h1">Jestem Joanna, projektantka i ilustratorka z Poznania.</h1>
+    <h1 id="h1">Jestem Joanna, projektantka i&nbsp;ilustratorka z&nbsp;Poznania.</h1>
     <div class="row2">
       <div class="lead-c">
-        <p class="hero-lead">Research, audyty, raporty i dashboardy dla kultury i filmu. Do tego ilustracja, animacja, identyfikacja i komunikacja marki.</p>
+        <p class="hero-lead">Research, audyty, raporty i&nbsp;dashboardy dla kultury i&nbsp;filmu. Do tego ilustracja, animacja, identyfikacja i&nbsp;komunikacja marki.</p>
         <p class="hero-sub">10 lat pracy dla firm z Polski, Niemiec, Wielkiej Brytanii i Kanady.</p>
-        <div class="hero-cta"><a class="tlink" href="#prace">Zobacz prace <svg class="ico"><use href="#i-arrow"/></svg></a><a class="btn sky" href="mailto:j.zamojta@gmail.com?subject=Pytanie%20z%20portfolio"><svg class="ico"><use href="#i-mail"/></svg>Skontaktuj się ze mną</a></div>
+        <div class="hero-cta"><a class="tlink" href="#prace">Zobacz wszystkie prace <svg class="ico"><use href="#i-arrow"/></svg></a><a class="btn sky" href="mailto:j.zamojta@gmail.com?subject=Pytanie%20z%20portfolio"><svg class="ico"><use href="#i-mail"/></svg>Skontaktuj się ze mną</a></div>
       </div>
       <div class="pills"><span class="pill">PL</span><span class="pill">ENG</span><span class="pill"><svg class="ico"><use href="#i-pin"/></svg>Poznań</span></div>
     </div>
