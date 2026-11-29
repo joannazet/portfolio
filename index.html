@@ -309,6 +309,10 @@
   h1,.h1{font-weight:500;letter-spacing:-.047em}
   .hero{padding-top:160px;padding-bottom:0}
   .hero .row2{margin-top:96px}
+  .hero-loc{grid-column:1/13;margin-top:var(--s3)}
+  .hero-lang{display:flex;gap:var(--s1);margin-top:var(--s3)}
+  .hero .hero-lang .pill{background:none;border-color:var(--ink)}
+  .hero-lang+.hero-sub{margin-top:var(--s3)}
   .hero .lead-c{grid-column:1/7}.hero .pills{grid-column:10/13;align-self:start}
   .hero-lead{font-size:32px;font-weight:400;line-height:40px;letter-spacing:-.03em;max-width:36ch;color:var(--ink)}
   .hero-sub{margin-top:var(--s2);font-size:20px;line-height:28px;color:var(--ink-soft)}
@@ -419,13 +423,14 @@
 <main id="main">
   <section class="wrap grid hero" id="top" aria-labelledby="h1">
     <h1 id="h1">Jestem Joanna, projektantka i&nbsp;ilustratorka z&nbsp;Poznania.</h1>
+    <div class="hero-loc"><span class="pill"><svg class="ico"><use href="#i-pin"/></svg>Poznań</span></div>
     <div class="row2">
       <div class="lead-c">
         <p class="hero-lead">Research, audyty, raporty i&nbsp;dashboardy dla kultury i&nbsp;filmu. Do tego ilustracja, animacja, identyfikacja i&nbsp;komunikacja marki.</p>
+        <div class="hero-lang" aria-label="Języki"><span class="pill">PL</span><span class="pill">EN</span></div>
         <p class="hero-sub">10 lat pracy dla firm z Polski, Niemiec, Wielkiej Brytanii i Kanady.</p>
         <div class="hero-cta"><a class="tlink" href="#prace">Zobacz wszystkie prace <svg class="ico"><use href="#i-arrow"/></svg></a><a class="btn sky" href="mailto:j.zamojta@gmail.com?subject=Pytanie%20z%20portfolio"><svg class="ico"><use href="#i-mail"/></svg>Skontaktuj się ze mną</a></div>
       </div>
-      <div class="pills"><span class="pill">PL</span><span class="pill">ENG</span><span class="pill"><svg class="ico"><use href="#i-pin"/></svg>Poznań</span></div>
     </div>
     <div class="hgrid" id="hgrid" aria-hidden="true">
       <div class="hcell"><img src="img/wimdu-rzym.jpg" alt=""></div>
@@ -762,7 +767,7 @@
   <div class="wrap giant" aria-hidden="true">Żamojta</div>
   <div class="wrap grid foot-row">
     <p class="a">Projektantka i ilustratorka</p>
-    <div class="b pills"><span class="pill">PL</span><span class="pill">ENG</span><span class="pill"><svg class="ico"><use href="#i-pin"/></svg>Poznań</span></div>
+    <div class="b pills"><span class="pill">PL</span><span class="pill">EN</span><span class="pill"><svg class="ico"><use href="#i-pin"/></svg>Poznań</span></div>
     <p class="c">Mail → <a href="mailto:j.zamojta@gmail.com">j.zamojta@gmail.com</a><br>LinkedIn → <a href="https://www.linkedin.com/in/joannazamojta/">joannazamojta</a><br>Dribbble → <a href="https://dribbble.com/joannaz">joannaz</a><br>Vimeo → <a href="https://vimeo.com/zamojta">zamojta</a></p>
     <p class="d">© 2026 Joanna Żamojta<br><a href="https://linktr.ee/jo_zamojta">Wszystkie linki na Linktree</a></p>
   </div>
