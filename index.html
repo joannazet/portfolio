@@ -22,7 +22,7 @@
     --lh-h1:68px; --lh-h2:48px; --lh-h3:32px; --lh-lead:28px; --lh-proj:40px;
     /* spacing: 8px base */
     --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:48px; --s6:64px; --s7:96px; --s8:128px;
-    --pad:32px; --gut:24px; --gap:16px; --r:8px;
+    --pad:32px; --gut:24px; --gap:16px; --r:8px;--shadow:0 1px 2px rgba(45,45,45,.06),0 4px 12px -6px rgba(45,45,45,.16);--shadow-h:0 2px 4px rgba(45,45,45,.07),0 12px 24px -12px rgba(45,45,45,.24);
 
     --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
@@ -97,7 +97,7 @@
   .hcell{--col:0;--row:0;--col0:0;--row0:0;aspect-ratio:4/3;padding:6px;
     transform:translate(calc(100% * (var(--col) - var(--col0))),calc(100% * (var(--row) - var(--row0))));
     transition:transform .85s cubic-bezier(.76,0,.24,1);will-change:transform}
-  .hcell img{width:100%;height:100%;object-fit:cover;border-radius:6px;box-shadow:0 1px 0 rgba(0,0,0,.06),0 10px 22px -14px rgba(0,0,0,.4)}
+  .hcell img{width:100%;height:100%;object-fit:cover;border-radius:6px;box-shadow:var(--shadow)}
 
   /* section heads */
   .sec-head{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gut);align-items:end;margin-bottom:var(--s6)}
@@ -117,10 +117,10 @@
   .proj-head .chips{order:4;margin-top:var(--s1)}
   .proj-head .tlink{order:5;margin-top:var(--s1)}
   .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap);align-items:start}
-  .cols img,.vm,.masonry img{border-radius:var(--r);box-shadow:0 1px 0 rgba(0,0,0,.06),0 10px 24px -14px rgba(0,0,0,.35)}
+  .cols img,.vm,.masonry img{border-radius:var(--r);box-shadow:var(--shadow)}
   .cols .fit img{background:#fff}
   .cols .span2{grid-column:span 2}
-  .cols video{display:block;width:100%;height:auto;aspect-ratio:1600/1000;object-fit:cover;object-position:center bottom;background:#fff;border-radius:var(--r);box-shadow:0 1px 0 rgba(0,0,0,.06),0 10px 24px -14px rgba(0,0,0,.35)}
+  .cols video{display:block;width:100%;height:auto;aspect-ratio:1600/1000;object-fit:cover;object-position:center bottom;background:#fff;border-radius:var(--r);box-shadow:var(--shadow)}
   .cols .span3{grid-column:1/-1}
   .cols .phone-cell{grid-row:span 2;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s2)}
   .phone{position:relative;width:min(100%,320px);aspect-ratio:9/19.5;overflow:hidden;min-height:0;padding:12px;border-radius:46px;background:#1f1f22;box-shadow:inset 0 0 0 2px #3a3a3e,0 24px 48px -24px rgba(0,0,0,.45)}
@@ -142,7 +142,7 @@
   .cols .tall img{aspect-ratio:1/2;object-fit:cover;object-position:top}
   .masonry{columns:3;column-gap:var(--gap)}
   .masonry img{margin-bottom:var(--gap);break-inside:avoid}
-  .masonry video{display:block;width:100%;height:auto;margin-bottom:var(--gap);break-inside:avoid;border-radius:var(--r);box-shadow:0 1px 0 rgba(0,0,0,.06),0 10px 24px -14px rgba(0,0,0,.35)}
+  .masonry video{display:block;width:100%;height:auto;margin-bottom:var(--gap);break-inside:avoid;border-radius:var(--r);box-shadow:var(--shadow)}
   .cols img.zlogo{aspect-ratio:3/1;object-fit:cover}
   .about .ph{margin:0}
   .about .ph img{display:block;width:100%;height:auto}
@@ -222,7 +222,7 @@
   /* about */
   .about{padding-top:var(--s7);padding-bottom:var(--s8);align-items:start}
   .about .ph{grid-column:1/5}
-  .about .ph img{border-radius:var(--r);background:#fff;box-shadow:0 10px 24px -14px rgba(0,0,0,.35)}
+  .about .ph img{border-radius:var(--r);background:#fff;box-shadow:var(--shadow)}
   .about .tx{grid-column:6/13}
   .about .tx h2{margin:var(--s2) 0 var(--s4)}
   .about .tx .lead+.lead{margin-top:var(--s3)}
@@ -265,7 +265,7 @@
     .svc li{transition:border-color .3s}
   }
   @media (hover:hover) and (prefers-reduced-motion:no-preference){
-    .cols img:hover,.cols video:hover,.cols .vm:hover,.masonry img:hover,.masonry video:hover,.about .ph img:hover{translate:0 -4px;box-shadow:0 2px 0 rgba(0,0,0,.05),0 22px 40px -18px rgba(0,0,0,.45)}
+    .cols img:hover,.cols video:hover,.cols .vm:hover,.masonry img:hover,.masonry video:hover,.about .ph img:hover{translate:0 -4px;box-shadow:var(--shadow-h)}
     .cols img.bare:hover{box-shadow:none}
     .tlink:hover .ico,.btn:hover .ico{translate:3px 0}
     .svc li:hover .ico,.card:hover .ico{translate:0 -2px;rotate:-8deg}
@@ -376,6 +376,16 @@
   @keyframes clientsLoop{to{transform:translateX(-50%)}}
   @media (max-width:640px){.clients.marq .track{animation-duration:28s}.clients.marq .set{gap:40px;padding-right:40px}}
   @media (prefers-reduced-motion:reduce){.clients.marq{-webkit-mask-image:none;mask-image:none}.clients.marq .track{animation:none;width:auto}.clients.marq .set{flex-wrap:wrap;gap:var(--s2) var(--s4);white-space:normal}.clients.marq .set[aria-hidden]{display:none}}
+
+  /* drifting grain gradient */
+  .drift{position:fixed;inset:-20vmax;z-index:-1;pointer-events:none;overflow:hidden}
+  .drift i{position:absolute;width:60vmax;height:60vmax;border-radius:50%;filter:blur(70px);opacity:.16;mix-blend-mode:multiply;will-change:transform}
+  .drift i:nth-child(1){left:10%;top:15%;background:radial-gradient(circle,var(--color-8),transparent 65%);animation:drift1 70s ease-in-out infinite alternate}
+  .drift i:nth-child(2){right:5%;bottom:10%;background:radial-gradient(circle,var(--color-7),transparent 65%);opacity:.1;animation:drift2 90s ease-in-out infinite alternate}
+  .drift::after{content:"";position:absolute;inset:0;background-image:var(--noise);opacity:.12;mix-blend-mode:soft-light}
+  @keyframes drift1{0%{transform:translate(0,0) scale(1)}50%{transform:translate(18vw,22vh) scale(1.15)}100%{transform:translate(-8vw,48vh) scale(.95)}}
+  @keyframes drift2{0%{transform:translate(0,0) scale(1)}50%{transform:translate(-22vw,-18vh) scale(1.1)}100%{transform:translate(10vw,-40vh) scale(1)}}
+  @media (prefers-reduced-motion:reduce){.drift i{animation:none}}
   /* baseline grid: 4px rows, line-heights are multiples of 4, the 24px paper grid = 6 rows */
   .svc .out,.steps .out,.svc-note,.vid figcaption,.phone-cell figcaption,.about .ph figcaption,.clients{line-height:20px}
   .js [data-bl]{position:relative;top:var(--bn,0px)}
@@ -414,7 +424,7 @@
   <symbol id="i-tool" viewBox="0 0 16 16"><path d="M9.5 2.5a3 3 0 0 0 3.8 3.8L7 12.6a1.4 1.4 0 0 1-2-2l6.3-6.3"/></symbol>
 </svg>
 <script>document.documentElement.classList.add('js')</script>
-<div class="glow" aria-hidden="true"></div>
+<div class="glow" aria-hidden="true"></div><div class="drift" aria-hidden="true"><i></i><i></i></div>
 <a href="#main" class="skip">Przejdź do treści</a>
 
 <header>
