@@ -80,6 +80,7 @@
   header.stuck .bar{padding-top:var(--s2);padding-bottom:var(--s2)}
   header .bar{transition:padding .25s}
   html{scroll-padding-top:80px}
+
   .totop{position:fixed;right:var(--pad);bottom:var(--pad);z-index:55;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--paper);border:1.25px solid var(--ink);color:var(--ink);box-shadow:var(--shadow);opacity:0;translate:0 12px;pointer-events:none;transition:opacity .25s,translate .25s,background-color .15s}
   .totop.on{opacity:1;translate:0 0;pointer-events:auto}
   .totop:hover{background:var(--sky)}
@@ -441,6 +442,13 @@
   .bl-measure [data-bl]{top:0!important}
   .bl-show::after{content:"";position:absolute;left:0;right:0;top:0;height:var(--doc-h,100%);pointer-events:none;z-index:9999;
     background:repeating-linear-gradient(to bottom,rgba(230,40,40,.35) 0 1px,transparent 1px 24px),repeating-linear-gradient(to bottom,rgba(230,40,40,.12) 0 1px,transparent 1px 4px)}
+  @media (max-width:640px){
+    header nav .hide-s{display:none}
+    header nav{gap:12px;font-size:14px}
+    header nav a.pill.pink{font-size:14px;line-height:18px;padding:3px 10px 3px 12px}
+    header nav a[href="#kontakt"] .ico{display:none}
+    .hero h1 .aside{margin-left:0}
+  }
 </style>
 </head>
 <body>
@@ -481,11 +489,11 @@
     <a href="#top" class="logo" aria-label="Joanna Żamojta, na górę">Żamojta</a>
     <nav aria-label="Główna">
       <a class="hide-m" href="#oferta">Usługi</a>
-      <a href="#prace">Prace</a>
+      <a class="hide-s" href="#prace">Prace</a>
       <a class="hide-m" href="#animacja">Animacja</a>
       <a class="hide-m" href="#ilustracja">Ilustracja</a>
       <a class="hide-m" href="#o-mnie">O mnie</a>
-      <a class="hide-m pill pink" href="https://linktr.ee/jo_zamojta" target="_blank" rel="noopener">Linktree <svg class="ico"><use href="#i-out"/></svg></a>
+      <a class="pill pink" href="https://linktr.ee/jo_zamojta" target="_blank" rel="noopener">Linktree <svg class="ico"><use href="#i-out"/></svg></a>
       <a href="#kontakt">Kontakt <svg class="ico"><use href="#i-arrow"/></svg></a>
     </nav>
   </div>
