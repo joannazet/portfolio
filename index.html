@@ -53,7 +53,7 @@
 
   /* type roles */
   h1,.h1{font-size:var(--t-h1);font-weight:700;line-height:var(--lh-h1);letter-spacing:-.035em;text-wrap:balance}
-  h2,.h2{font-size:var(--t-h2);font-weight:700;line-height:var(--lh-h2);letter-spacing:-.03em;text-wrap:balance}
+  h2,.h2{font-size:var(--t-h1);font-weight:500;line-height:var(--lh-h1);letter-spacing:-.047em;text-wrap:balance}
   h3,.h3{font-size:var(--t-h3);font-weight:600;line-height:var(--lh-h3);letter-spacing:-.015em}
   .lead{font-size:var(--t-lead);line-height:var(--lh-lead);font-weight:400}
   .sm{font-size:var(--t-sm);line-height:20px}
@@ -222,7 +222,7 @@
   .mat .label{color:var(--paper)}
   .mat .top{display:flex;justify-content:space-between;gap:var(--s3)}
   .mat h2{max-width:28ch;margin-top:var(--s2)}
-  .mat .mark{font-weight:900;font-stretch:125%;font-size:32px;letter-spacing:-.06em;line-height:1}
+  .mat .mark{white-space:nowrap;font-weight:900;font-stretch:125%;font-size:32px;letter-spacing:-.06em;line-height:1}
   .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s4);margin-top:var(--s7)}
   .steps li{border-top:1px solid rgba(238,235,225,.35);padding-top:var(--s3);display:grid;gap:var(--s1);align-content:start}
   .steps .ico{width:22px;height:22px;margin-bottom:var(--s1)}
@@ -448,6 +448,10 @@
     header nav a.pill.pink{font-size:14px;line-height:18px;padding:3px 10px 3px 12px}
     header nav a[href="#kontakt"] .ico{display:none}
     .hero h1 .aside{margin-left:0}
+  }
+  @media (max-width:640px){
+    .mat .top{flex-direction:column-reverse;gap:var(--s2)}
+    .mat .mark{font-size:24px}
   }
 </style>
 </head>
