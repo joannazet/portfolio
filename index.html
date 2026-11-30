@@ -14,7 +14,7 @@
     --color-5:oklch(0.65 0.15 240); --color-6:oklch(0.7 0.13 243); --color-7:oklch(0.75 0.12 245); --color-8:oklch(0.85 0.08 250);
     --paper:#f9fbfc; --ink:#2d2d2d; --ink-soft:#565b61;
     --mat:#3d6b55; --mat-d:#2b5040; --mat-line:rgba(238,235,225,.13); --mat-line-2:rgba(238,235,225,.3);
-    --acc:var(--color-1);
+    --acc:var(--color-1); --blue-soft:oklch(0.6 0.075 240);
     --sans:"Archivo",system-ui,sans-serif;
 
     /* type scale (UI classic) */
@@ -83,7 +83,7 @@
   /* hero */
   .hero{padding-top:var(--s7);padding-bottom:var(--s8)}
   .hero h1{grid-column:1/7;font-size:80px;line-height:80px;font-weight:500;letter-spacing:-.04em}
-  .hero h1{color:var(--color-4)}
+  .hero h1{color:var(--blue-soft)}
   .hero h1 .big{color:#0f2d40;display:block;font-size:116px;line-height:104px;letter-spacing:-.055em}
   @media (max-width:1200px){.hero h1{font-size:72px;line-height:72px}.hero h1 .big{font-size:100px;line-height:92px}}
   @media (max-width:1000px){.hero h1{font-size:var(--t-h1);line-height:var(--lh-h1)}.hero h1 .big{font-size:68px;line-height:64px}}
@@ -318,14 +318,14 @@
   .badge{position:absolute;right:calc(var(--pad) + 32px);top:120px;width:152px;height:152px;z-index:5;display:block;border-radius:50%;will-change:transform}
   .badge-in{position:absolute;inset:0;display:block}
   .badge svg{width:100%;height:100%;display:block;overflow:visible}
-  .badge .b-bg{fill:var(--sky)}
+  .badge .b-bg{fill:#d6ecff}
   .badge .b-ring{fill:none;stroke:var(--ink);stroke-width:1.25;stroke-dasharray:3 5}
   .badge .b-txt{font:600 13px/1 var(--sans);letter-spacing:.06em;fill:var(--ink)}
   .badge .b-ico{position:absolute;left:50%;top:50%;width:32px;height:32px;margin:-16px 0 0 -16px;fill:var(--ink);stroke:none}
   .badge:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
   html.gsap .badge{visibility:hidden}
   @media (max-width:1000px){.badge{display:none}}
-  .hero-lead .q{color:var(--color-4)}
+  .hero-lead .q{color:var(--blue-soft)}
   .hero-loc{grid-column:1/13;margin-top:36px;display:flex;flex-wrap:wrap;gap:var(--s1)}
   .hero .hero-loc .pill.pink{padding-left:18px;padding-right:14px}.hero .pill.pink{background:#fbe3ec;border-color:#d98aa6;transition:background-color .15s}.hero .pill.pink:hover{background:#f6c9d9}
   .hero-loc .pill{font-size:16px;line-height:20px;padding:4.75px 18px 4.75px 14px;gap:8px}.hero-loc .pill .ico{width:18px;height:18px}
