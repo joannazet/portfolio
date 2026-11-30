@@ -82,8 +82,11 @@
 
   /* hero */
   .hero{padding-top:var(--s7);padding-bottom:var(--s8)}
-  .hero h1{grid-column:1/7;font-size:61px;line-height:64px;font-weight:500;letter-spacing:-.04em}
+  .hero h1{grid-column:1/10;font-size:61px;line-height:64px;font-weight:500;letter-spacing:-.04em}
   .hero h1{color:#0f2d40}
+  .hero h1 .l1{white-space:nowrap}
+  .hero h1 .aside{display:inline-block;vertical-align:top;margin:10px 0 0 var(--s3);max-width:15ch;font-size:15px;line-height:20px;font-weight:400;letter-spacing:0;color:var(--ink-soft)}
+  @media (max-width:640px){.hero h1 .aside{display:block;margin:var(--s1) 0 var(--s1);max-width:none}}
   .hero h1 .big{color:#0f2d40;display:block;font-size:104px;line-height:96px;letter-spacing:-.055em}
   @media (max-width:1200px){.hero h1{font-size:54px;line-height:56px}.hero h1 .big{font-size:90px;line-height:84px}}
   @media (max-width:1000px){.hero h1{font-size:36px;line-height:40px}.hero h1 .big{font-size:61px;line-height:56px}}
@@ -476,7 +479,7 @@
       <span class="badge-in"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="bpath" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs><circle cx="100" cy="100" r="98" class="b-bg"/><circle cx="100" cy="100" r="54" class="b-ring"/><text class="b-txt"><textPath href="#bpath" textLength="462" lengthAdjust="spacing">OTWARTA NA WSPÓŁPRACĘ · J.ZAMOJTA@GMAIL.COM ·</textPath></text></svg><svg class="b-ico" aria-hidden="true"><use href="#i-pentool"/></svg></span>
     </a>
     <div class="hero-loc"><span class="pill"><svg class="ico"><use href="#i-pin"/></svg>Poznań</span></div>
-    <h1 id="h1">jestem joanna,<span class="big">projektantka<br>i&nbsp;ilustratorka</span></h1>
+    <h1 id="h1"><span class="l1">cześć, jestem joanna,</span><span class="aside">od 10 lat zbieram już doświadczenie.</span><span class="big">projektantka<br>i&nbsp;ilustratorka</span></h1>
     <div class="row2">
       <div class="lead-c">
         <p class="hero-lead"><span class="q">Moja specjalność?</span> Research, audyty, raporty i&nbsp;dashboardy dla kultury i&nbsp;filmu. Do tego ilustracja, animacja, identyfikacja i&nbsp;komunikacja marki.</p>
