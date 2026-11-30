@@ -348,7 +348,7 @@
   .exp-line i{position:absolute;left:0;top:0;width:2px;height:calc(var(--p,1)*100%);background:repeating-linear-gradient(to bottom,var(--color-3) 0 6px,transparent 6px 12px)}
   .exp-line::after{content:"";position:absolute;left:-3px;bottom:-4px;width:8px;height:8px;border-radius:50%;background:var(--color-3);opacity:var(--end,0);transition:opacity .3s}
   @media (max-width:1000px){.exp{grid-column:1/13;margin-top:var(--s3)}.exp-line{display:none}}
-  .hero-cta{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s4)}
+  .hero-cta{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s4);width:max-content;max-width:100%}
   .hgrid{margin-top:48px}
   .what,.works,.think{padding-top:var(--sec);padding-bottom:0}
   .kontakt{padding-top:var(--sec);padding-bottom:0}
@@ -998,8 +998,13 @@
     document.documentElement.classList.remove('gsap-hero');
     gsap.to('.hero h1 .aside-in',{x:function(){return innerWidth*.25},autoAlpha:0,ease:'none',
       scrollTrigger:{trigger:'.hero h1',start:'top 20%',end:'center top',scrub:.8,invalidateOnRefresh:true}});
+    var cta=document.querySelector('.hero-cta');
+    var lead=document.querySelector('.hero-lead');
+    gsap.to(cta,{x:function(){var l=cta.offsetParent.getBoundingClientRect().left+cta.offsetLeft;return innerWidth/2-(l+cta.offsetWidth/2)},
+      y:function(){return -(cta.offsetTop-lead.offsetTop)},ease:'power1.inOut',
+      scrollTrigger:{trigger:lead,start:'top 45%',end:'bottom 15%',scrub:.8,invalidateOnRefresh:true}});
     gsap.to('.hero-lead',{x:function(){return innerWidth*.4},autoAlpha:0,ease:'none',
-      scrollTrigger:{trigger:'.hero-lead',start:'top 45%',end:'bottom top',scrub:.8,invalidateOnRefresh:true}});
+      scrollTrigger:{trigger:'.hero-lead',start:'top 45%',end:'bottom 25%',scrub:.8,invalidateOnRefresh:true}});
     show();
     gsap.from(b,{scale:0,opacity:0,duration:1.2,ease:'back.out(1.6)',delay:.3});
     gsap.from(b.querySelector('svg'),{rotation:-300,duration:1.6,ease:'power3.out',delay:.3,transformOrigin:'50% 50%'});
