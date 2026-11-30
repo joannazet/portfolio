@@ -343,7 +343,8 @@
   .hero h1{font-size:15px!important;line-height:24px!important}
   .hero h1 .l1,.hero h1 .aside{text-transform:uppercase;letter-spacing:.02em;font-size:15px;line-height:24px}
   .hero h1 .l1{font-weight:600}
-  .hero h1 .aside{vertical-align:baseline;margin-left:var(--s2)}
+  .hero h1 .aside{display:block;margin-left:0}
+  .hero h1 .l1{display:block;width:max-content}
   .hero h1 .big{margin-top:var(--s1)}
 
   @media (max-width:1000px){.badge{display:none}}
@@ -1022,7 +1023,7 @@
     var tl=gsap.timeline({delay:.1,defaults:{ease:'power3.out'}});
     tl.from('.hero-loc',{y:16,autoAlpha:0,duration:.5})
       .from('.hero h1 .l1',{yPercent:70,autoAlpha:0,duration:.8},'-=.25')
-      .from('.hero h1 .aside',{x:-16,autoAlpha:0,duration:.6},'-=.45')
+      .from('.hero h1 .aside',{yPercent:70,autoAlpha:0,duration:.7},'-=.55')
       .from('.hero h1 .big',{yPercent:25,autoAlpha:0,duration:.9},'-=.5')
       .from('.hero .lead-c',{y:-80,autoAlpha:0,duration:1},'-=.45')
       .eventCallback('onComplete',function(){ScrollTrigger.refresh()});
