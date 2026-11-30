@@ -339,6 +339,12 @@
   html.gsap .badge{visibility:hidden}
   html.gsap-hero .hero h1,html.gsap-hero .hero-loc,html.gsap-hero .hero .lead-c{visibility:hidden}
   .hero h1 .l1,.hero h1 .aside-in{display:inline-block}
+  .hero h1{font-size:15px!important;line-height:24px!important}
+  .hero h1 .l1,.hero h1 .aside{text-transform:uppercase;letter-spacing:.02em;font-size:15px;line-height:24px}
+  .hero h1 .l1{font-weight:600}
+  .hero h1 .aside{vertical-align:baseline;margin-left:var(--s2)}
+  .hero h1 .big{margin-top:var(--s1)}
+
   @media (max-width:1000px){.badge{display:none}}
   .hero-lead .q{color:var(--blue-soft)}
   .hero-loc{grid-column:1/13;margin-bottom:var(--s3);display:flex;flex-wrap:wrap;gap:var(--s1)}
@@ -1005,7 +1011,8 @@
       .from('.hero h1 .l1',{yPercent:70,autoAlpha:0,duration:.8},'-=.25')
       .from('.hero h1 .aside',{x:-16,autoAlpha:0,duration:.6},'-=.45')
       .from('.hero h1 .big',{yPercent:25,autoAlpha:0,duration:.9},'-=.5')
-      .from('.hero .lead-c',{y:-80,autoAlpha:0,duration:1},'-=.45');
+      .from('.hero .lead-c',{y:-80,autoAlpha:0,duration:1},'-=.45')
+      .eventCallback('onComplete',function(){ScrollTrigger.refresh()});
     document.documentElement.classList.remove('gsap-hero');
     gsap.to('.hero h1 .aside-in',{x:function(){return innerWidth*.25},autoAlpha:0,ease:'none',
       scrollTrigger:{trigger:'.hero h1',start:'top 20%',end:'center top',scrub:.8,invalidateOnRefresh:true}});
