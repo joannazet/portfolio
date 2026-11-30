@@ -327,6 +327,8 @@
   .badge .b-ico{position:absolute;left:50%;top:50%;width:32px;height:32px;margin:-16px 0 0 -16px;fill:var(--ink);stroke:none}
   .badge:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
   html.gsap .badge{visibility:hidden}
+  html.gsap-hero .hero h1,html.gsap-hero .hero-loc,html.gsap-hero .hero .lead-c{visibility:hidden}
+  .hero h1 .l1{display:inline-block}
   @media (max-width:1000px){.badge{display:none}}
   .hero-lead .q{color:var(--blue-soft)}
   .hero-loc{grid-column:1/13;margin-bottom:var(--s3);display:flex;flex-wrap:wrap;gap:var(--s1)}
@@ -981,12 +983,21 @@
 <script>
 (function(){
   var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(!still) document.documentElement.classList.add('gsap');
+  if(!still) document.documentElement.classList.add('gsap','gsap-hero');
   addEventListener('DOMContentLoaded',function(){
     var b=document.querySelector('.badge'),inner=b&&b.querySelector('.badge-in'),mq=document.querySelector('.clients.marq');
-    function show(){if(b)b.style.visibility='visible'}
+    function show(){if(b)b.style.visibility='visible';document.documentElement.classList.remove('gsap-hero')}
     if(!b||still||!window.gsap||!window.ScrollTrigger){show();return}
     gsap.registerPlugin(ScrollTrigger);
+    var tl=gsap.timeline({delay:.1,defaults:{ease:'power3.out'}});
+    tl.from('.hero-loc',{y:16,autoAlpha:0,duration:.5})
+      .from('.hero h1 .l1',{yPercent:70,autoAlpha:0,duration:.8},'-=.25')
+      .from('.hero h1 .aside',{x:-16,autoAlpha:0,duration:.6},'-=.45')
+      .from('.hero h1 .big',{yPercent:25,autoAlpha:0,duration:.9},'-=.5')
+      .from('.hero .lead-c',{y:-80,autoAlpha:0,duration:1},'-=.45');
+    document.documentElement.classList.remove('gsap-hero');
+    gsap.to('.hero-lead',{x:function(){return innerWidth*.4},autoAlpha:0,ease:'none',
+      scrollTrigger:{trigger:'.hero-lead',start:'top 45%',end:'bottom top',scrub:.8,invalidateOnRefresh:true}});
     show();
     gsap.from(b,{scale:0,opacity:0,duration:1.2,ease:'back.out(1.6)',delay:.3});
     gsap.from(b.querySelector('svg'),{rotation:-300,duration:1.6,ease:'power3.out',delay:.3,transformOrigin:'50% 50%'});
