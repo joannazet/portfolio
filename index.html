@@ -1020,9 +1020,9 @@
     var lead=document.querySelector('.hero-lead');
     gsap.to(cta,{x:function(){var l=cta.offsetParent.getBoundingClientRect().left+cta.offsetLeft;return innerWidth/2-(l+cta.offsetWidth/2)},
       y:function(){return -(cta.offsetTop-lead.offsetTop)},ease:'power1.inOut',
-      scrollTrigger:{trigger:lead,start:'top 45%',end:'bottom 15%',scrub:.8,invalidateOnRefresh:true}});
+      scrollTrigger:{trigger:lead,start:'clamp(top 45%)',end:'bottom 15%',scrub:.8,invalidateOnRefresh:true}});
     gsap.to('.hero-lead',{x:function(){return innerWidth*.4},autoAlpha:0,ease:'none',
-      scrollTrigger:{trigger:'.hero-lead',start:'top 45%',end:'bottom 25%',scrub:.8,invalidateOnRefresh:true}});
+      scrollTrigger:{trigger:'.hero-lead',start:'clamp(top 45%)',end:'bottom 25%',scrub:.8,invalidateOnRefresh:true}});
     show();
     gsap.from(b,{scale:0,opacity:0,duration:1.2,ease:'back.out(1.6)',delay:.3});
     gsap.from(b.querySelector('svg'),{rotation:-300,duration:1.6,ease:'power3.out',delay:.3,transformOrigin:'50% 50%'});
