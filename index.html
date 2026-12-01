@@ -43,6 +43,19 @@
       linear-gradient(90deg,rgba(45,45,45,.035) 1px,transparent 1px);
     background-size:120px 120px,120px 120px,24px 24px,24px 24px;background-position:0 0}
   body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;background-image:var(--noise);opacity:.1;mix-blend-mode:multiply}
+  /* ShaderGradient background: fixed canvas under everything; graph paper moves to a layer above it */
+  html{background-color:var(--paper)}
+  body{background-color:transparent;background-image:none}
+  body::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;mix-blend-mode:multiply;
+    background-image:
+      linear-gradient(rgba(45,45,45,.07) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(45,45,45,.07) 1px,transparent 1px),
+      linear-gradient(rgba(45,45,45,.035) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(45,45,45,.035) 1px,transparent 1px);
+    background-size:120px 120px,120px 120px,24px 24px,24px 24px}
+  #shader-bg{position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:0;transition:opacity .8s ease-out}
+  #shader-bg.on{opacity:1}
+  #shader-bg canvas{display:block}
   a{color:inherit;text-decoration:none}
   h1,h2,h3,p,figure,ul,ol{margin:0;padding:0}
   ul,ol{list-style:none}
@@ -486,6 +499,7 @@
   <symbol id="i-tool" viewBox="0 0 16 16"><path d="M9.5 2.5a3 3 0 0 0 3.8 3.8L7 12.6a1.4 1.4 0 0 1-2-2l6.3-6.3"/></symbol>
 </svg>
 <script>document.documentElement.classList.add('js')</script>
+<div id="shader-bg" aria-hidden="true"></div>
 <div class="drift" aria-hidden="true"><i></i><i></i></div>
 <a href="#main" class="skip">Przejdź do treści</a>
 
@@ -1055,6 +1069,37 @@
   function u(){r=0;var y=scrollY;h.classList.toggle('stuck',y>8);t.classList.toggle('on',y>innerHeight*1.2)}
   addEventListener('scroll',function(){if(!r)r=requestAnimationFrame(u)},{passive:true});u();
 })();
+</script>
+<script type="importmap">
+{"imports":{
+  "react":"https://esm.sh/react@18.3.1",
+  "react-dom/client":"https://esm.sh/react-dom@18.3.1/client?deps=react@18.3.1",
+  "@shadergradient/react":"https://esm.sh/@shadergradient/react@2.4.20?deps=react@18.3.1,react-dom@18.3.1,three@0.169.0,@react-three/fiber@8.17.10"
+}}
+</script>
+<script type="module">
+  // ShaderGradient background (waterPlane, pale blue-white). Static frame when reduced motion is on.
+  import React from 'react';
+  import { createRoot } from 'react-dom/client';
+  import { ShaderGradientCanvas, ShaderGradient } from '@shadergradient/react';
+  const el = document.getElementById('shader-bg');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const h = React.createElement;
+  createRoot(el).render(
+    h(ShaderGradientCanvas, { style: { position: 'absolute', inset: 0 }, pixelDensity: 1, fov: 45, pointerEvents: 'none' },
+      h(ShaderGradient, {
+        animate: still ? 'off' : 'on', axesHelper: 'off', bgColor1: '#000000', bgColor2: '#000000',
+        brightness: 1.2, cAzimuthAngle: 180, cDistance: 2.9, cPolarAngle: 120, cameraZoom: 1,
+        color1: '#ebedff', color2: '#f3f2f8', color3: '#dbf8ff', destination: 'onCanvas', embedMode: 'off',
+        envPreset: 'city', format: 'gif', fov: 45, frameRate: 10, gizmoHelper: 'hide', grain: 'off',
+        lightType: '3d', pixelDensity: 1, positionX: 0, positionY: 1.8, positionZ: 0, range: 'disabled',
+        rangeEnd: 40, rangeStart: 0, reflection: 0.1, rotationX: 0, rotationY: 0, rotationZ: -90,
+        shader: 'defaults', type: 'waterPlane', uAmplitude: 0, uDensity: 1, uFrequency: 5.5, uSpeed: 0.3,
+        uStrength: 3, uTime: 0.2, wireframe: false
+      })
+    )
+  );
+  requestAnimationFrame(() => setTimeout(() => el.classList.add('on'), 300));
 </script>
 </body>
 </html>
