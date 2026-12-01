@@ -354,8 +354,8 @@
   html.gsap .badge{visibility:hidden}
   html.gsap-hero .hero h1,html.gsap-hero .hero-loc,html.gsap-hero .hero .lead-c{visibility:hidden}
   .hero h1 .l1,.hero h1 .aside-in{display:inline-block}
-  .hero h1{font-size:15px!important;line-height:24px!important}
-  .hero h1 .l1,.hero h1 .aside{text-transform:uppercase;letter-spacing:.02em;font-size:15px;line-height:24px}
+  .hero h1{font-size:15px!important;line-height:20px!important}
+  .hero h1 .l1,.hero h1 .aside{text-transform:uppercase;letter-spacing:.02em;font-size:15px;line-height:20px}
   .hero h1 .l1,.hero h1 .aside{font-weight:600;color:#0f2d40}
   .hero h1 .aside{display:block;margin-left:0}
   .hero h1 .l1{display:block;width:max-content}
@@ -363,13 +363,9 @@
   .hero h1 .big{font-weight:580}
   .hero h1 .big .i{font-weight:300}
   /* hero rhythm: title→intro is half of intro→buttons, at every width */
-  /* measured from glyphs, not boxes: visible gap title→intro = 24px, intro→buttons = 48px.
-     margins subtract the empty space under the title / around the lead's line box (differs per size) */
-  .hero .row2{margin-top:4px}
-  .hero .hero-cta{margin-top:40px}
-  @media (max-width:1200px){.hero .row2{margin-top:5px}}
-  @media (max-width:1000px){.hero .row2{margin-top:9px}}
-  @media (max-width:640px){.hero .row2{margin-top:10px}.hero .hero-cta{margin-top:43px}}
+  /* hero rhythm, box to box at every width: h1 → intro 24px, intro → buttons 48px; kicker lines 20px */
+  .hero .row2{margin-top:24px}
+  .hero .hero-cta{margin-top:48px}
 
   @media (max-width:1000px){.badge{display:none}}
   .hero-lead .q{color:var(--blue-soft)}
@@ -1009,7 +1005,7 @@
         if(d>0.01) b.style.paddingTop=(pt+d)+'px';
       });
       document.querySelectorAll(textSel).forEach(function(el){
-        if(!el.textContent.trim()||el.closest('svg,.giant,.hgrid')) return;
+        if(!el.textContent.trim()||el.closest('svg,.giant,.hgrid,.hero')) return;
         var cs=getComputedStyle(el); if(cs.position==='absolute'||cs.position==='fixed'||cs.display==='none') return;
         el.setAttribute('data-bl',''); el.style.removeProperty('--bn');
         var pr=document.createElement('span'); pr.style.cssText='display:inline-block;width:0;height:0;vertical-align:baseline';
