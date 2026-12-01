@@ -7,7 +7,7 @@
 <meta name="description" content="Joanna Żamojta, projektantka i ilustratorka z Poznania. Research wizualny, moodboardy, storyboardy, ilustracje, infografiki, animacja, brandbooki i social media.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,62..125,300..900&display=swap" rel="stylesheet">
 <style>
   :root{
     --color-1:oklch(0.4 0.15 220); --color-2:oklch(0.45 0.15 230); --color-3:oklch(0.55 0.18 235); --color-4:oklch(0.6 0.16 238);
@@ -54,7 +54,7 @@
       linear-gradient(90deg,rgba(45,45,45,.035) 1px,transparent 1px);
     background-size:120px 120px,120px 120px,24px 24px,24px 24px}
   #shader-bg{position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:0;transition:opacity .8s ease-out}
-  #shader-bg.on{opacity:1}
+  #shader-bg.on{opacity:.5}
   #shader-bg canvas{display:block}
   a{color:inherit;text-decoration:none}
   h1,h2,h3,p,figure,ul,ol{margin:0;padding:0}
@@ -83,7 +83,7 @@
   .pill{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:var(--t-sm);line-height:16px;border:1.25px solid currentColor;border-radius:999px;padding:2.75px 14px}
   .chips{display:flex;flex-wrap:wrap;gap:var(--s1)}
   .chips li{display:inline-flex;align-items:center;gap:6px;font-size:var(--t-sm);line-height:16px;padding:3px 12px 3px 10px;border:1px solid var(--rule,rgba(45,45,45,.35));border-radius:999px;background:rgba(249,251,252,.7)}
-  .btn{display:inline-flex;align-items:center;gap:var(--s1);font-size:15px;font-weight:500;line-height:16px;padding:10.75px 20px;border-radius:999px;border:1.25px solid var(--ink);background:var(--paper);transition:background-color .15s,color .15s}
+  .btn{display:inline-flex;align-items:center;gap:var(--s1);font-size:15px;font-weight:500;line-height:16px;padding:10.75px 20px;border-radius:999px;border:1.25px solid var(--ink);background:var(--paper);transition:background-color .15s,color .15s,border-color .15s,scale .15s ease-out}
   .btn.dark{background:var(--ink);color:var(--paper)}
   .tlink{display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:500;line-height:20px;border-bottom:1px solid currentColor;padding-bottom:3px;transition:color .15s}
 
@@ -189,7 +189,7 @@
   .vm.sq{aspect-ratio:1}
   .vm img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .vm iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-  .play{position:absolute;left:var(--s2);bottom:var(--s2);display:inline-flex;align-items:center;gap:6px;background:var(--paper);color:var(--ink);font-size:var(--t-sm);font-weight:500;padding:8px 14px 8px 10px;border-radius:999px;transition:background-color .15s,color .15s}
+  .play{position:absolute;left:var(--s2);bottom:var(--s2);display:inline-flex;align-items:center;gap:6px;background:var(--paper);color:var(--ink);font-size:var(--t-sm);line-height:16px;font-weight:500;padding:8px 14px 8px 10px;border-radius:999px;transition:background-color .15s,color .15s}
   .play .ico{width:14px;height:14px;fill:currentColor;stroke:none}
   .vid figcaption{display:flex;justify-content:space-between;gap:var(--s2);font-size:var(--t-sm);padding-top:var(--s1)}
   .vid figcaption span{color:var(--ink-soft);font-variant-numeric:tabular-nums}
@@ -250,6 +250,7 @@
   .ico.fill{fill:currentColor;stroke:none}
   .card p{font-size:15px}
   .card .who{margin-top:auto;padding-top:var(--s2);border-top:1px dotted var(--ink)}
+  .card p.who{font-size:var(--t-label);line-height:16px}
 
   /* about */
   .about{padding-top:var(--s7);padding-bottom:var(--s8);align-items:start}
@@ -260,7 +261,7 @@
   .about .tx .lead+.lead{margin-top:var(--s3)}
   .about .tag{display:inline-block;margin-top:var(--s4);background:var(--ink);color:var(--paper);font-size:15px;font-weight:500;padding:6px 12px;border-radius:4px}
   .about .for{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4);margin-top:var(--s5);padding-top:var(--s3);border-top:1.5px dotted var(--ink)}
-  .about .for h3{font-size:var(--t-body);font-weight:600;margin-bottom:var(--s1);letter-spacing:0}
+  .about .for h3{font-size:var(--t-body);line-height:24px;font-weight:600;margin-bottom:var(--s1);letter-spacing:0}
   .about .for p{font-size:15px}
 
   /* footer */
@@ -269,7 +270,7 @@
   .cta .l{grid-column:1/7}
   .cta .l h2{margin-top:var(--s2)}
   .cta .r{grid-column:7/13;padding-top:var(--s5)}
-  .cta .r .row{display:flex;gap:var(--s1);flex-wrap:wrap;margin-top:var(--s3)}
+  .cta .r .row{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s3)}
   .giant{font-weight:900;font-stretch:125%;font-size:min(15.6vw,250px);line-height:.8;letter-spacing:-.065em;text-transform:uppercase;white-space:nowrap;margin:var(--s6) 0 0 -.03em;color:var(--ink)}
   .foot-row{line-height:20px !important;padding-top:var(--s5);padding-bottom:var(--s4);align-items:start;font-size:var(--t-sm);line-height:1.6}
   .foot-row .a{grid-column:1/4}
@@ -286,7 +287,7 @@
     .vm:hover .play{background:var(--acc);color:#fff}
     .foot-row a:hover{color:var(--acc)}
   }
-  @media (prefers-reduced-motion:no-preference){ .btn:active{scale:.97} }
+  @media (prefers-reduced-motion:no-preference){ .btn:not(:disabled):active{scale:.96} }
   /* scroll reveal + micro-interactions */
   @media (prefers-reduced-motion:no-preference){
     .js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
@@ -359,6 +360,7 @@
   .hero h1 .aside{display:block;margin-left:0}
   .hero h1 .l1{display:block;width:max-content}
   .hero h1 .big{margin-top:var(--s1)}
+  .hero h1 .big .i{font-style:italic;font-weight:300;letter-spacing:-.02em}
 
   @media (max-width:1000px){.badge{display:none}}
   .hero-lead .q{color:var(--blue-soft)}
@@ -371,15 +373,18 @@
   .hero .lead-c{grid-column:1/7}.hero .pills{grid-column:10/13;align-self:start}
   .hero-lead{font-size:32px;font-weight:400;line-height:40px;letter-spacing:-.03em;max-width:36ch;color:var(--ink)}
   .hero-sub{margin-top:var(--s2);font-size:20px;line-height:28px;color:var(--ink-soft)}
-  .btn.sky{background:var(--sky);border-color:var(--sky);color:var(--ink)}
-  .btn.sky:hover{background:color-mix(in oklab,var(--sky) 65%,var(--paper));border-color:var(--ink);color:var(--ink)}
+  /* hero CTA: 48px pills, primary ink, secondary outline; icon side gets 2px less padding */
+  .btn.lg{height:48px;font-size:var(--t-body);line-height:20px;font-weight:600;padding:0 24px;gap:10px}
+  .btn.lg .ico{width:18px;height:18px;stroke-width:1.5}
+  .btn.lg.ico-l{padding-left:22px}.btn.lg.ico-r{padding-right:22px}
+  .btn.lg.dark{box-shadow:0 1px 2px rgba(15,45,64,.12),0 8px 20px -10px rgba(15,45,64,.45)}
   .exp{grid-column:9/13;align-self:end;position:relative;z-index:2}
   .hero .exp .hero-sub{margin:0;max-width:26ch}
   .exp-line{position:absolute;left:0;top:calc(100% + var(--s2));width:2px;height:var(--len,0px);pointer-events:none}
   .exp-line i{position:absolute;left:0;top:0;width:2px;height:calc(var(--p,1)*100%);background:repeating-linear-gradient(to bottom,var(--color-3) 0 6px,transparent 6px 12px)}
   .exp-line::after{content:"";position:absolute;left:-3px;bottom:-4px;width:8px;height:8px;border-radius:50%;background:var(--color-3);opacity:var(--end,0);transition:opacity .3s}
   @media (max-width:1000px){.exp{grid-column:1/13;margin-top:var(--s3)}.exp-line{display:none}}
-  .hero-cta{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s5);width:max-content;max-width:100%}
+  .hero-cta{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s5)}
   .hgrid{margin-top:48px}
   .what,.works,.think{padding-top:var(--sec);padding-bottom:0}
   .kontakt{padding-top:var(--sec);padding-bottom:0}
@@ -449,7 +454,7 @@
   @media (prefers-reduced-motion:reduce){.drift i{animation:none}}
   /* baseline grid: 4px rows, line-heights are multiples of 4, the 24px paper grid = 6 rows */
   .svc .out,.steps .out,.svc-note,.vid figcaption,.phone-cell figcaption,.about .ph figcaption,.clients{line-height:20px}
-  .vid figcaption,.phone-cell figcaption,.about .ph figcaption{font-size:14px;font-weight:500;color:var(--ink)}
+  .vid figcaption,.phone-cell figcaption,.about .ph figcaption{font-size:var(--t-sm);font-weight:500;color:var(--ink)}
   .vid figcaption span{font-weight:500}
   .js [data-bl]{position:relative;top:var(--bn,0px)}
   .bl-measure .rv{transform:none!important;transition:none!important}
@@ -524,11 +529,11 @@
       <span class="badge-in"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="bpath" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs><circle cx="100" cy="100" r="98" class="b-bg"/><circle cx="100" cy="100" r="54" class="b-ring"/><text class="b-txt"><textPath href="#bpath" textLength="462" lengthAdjust="spacing">OTWARTA NA WSPÓŁPRACĘ · J.ZAMOJTA@GMAIL.COM ·</textPath></text></svg><svg class="b-ico" aria-hidden="true"><use href="#i-pentool"/></svg></span>
     </a>
     <div class="hero-loc"><span class="pill"><svg class="ico"><use href="#i-pin"/></svg>Poznań</span></div>
-    <h1 id="h1"><span class="l1">jestem joanna</span><span class="aside"><span class="aside-in">od 10 lat pracuję jako</span></span><span class="big">projektantka<br>i&nbsp;ilustratorka</span></h1>
+    <h1 id="h1"><span class="l1">jestem joanna</span><span class="aside"><span class="aside-in">od 10 lat pracuję jako</span></span><span class="big">projektantka<br><span class="i">i</span>&nbsp;ilustratorka</span></h1>
     <div class="row2">
       <div class="lead-c">
         <p class="hero-lead"><span class="q">Moja specjalność?</span> Research, audyty, raporty i&nbsp;dashboardy dla kultury i&nbsp;filmu. Do tego ilustracja, animacja, identyfikacja i&nbsp;komunikacja marki.</p>
-        <div class="hero-cta"><a class="tlink" href="#prace">Zobacz prace <svg class="ico"><use href="#i-arrow"/></svg></a><a class="btn sky" href="mailto:j.zamojta@gmail.com?subject=Pytanie%20z%20portfolio"><svg class="ico"><use href="#i-mail"/></svg>Napisz do mnie</a></div>
+        <div class="hero-cta"><a class="btn lg dark ico-l" href="mailto:j.zamojta@gmail.com?subject=Pytanie%20z%20portfolio"><svg class="ico"><use href="#i-mail"/></svg>Napisz do mnie</a><a class="btn lg ico-r" href="#prace">Zobacz prace <svg class="ico"><use href="#i-arrow"/></svg></a></div>
       </div>
     </div>
     <div class="hgrid" id="hgrid" aria-hidden="true">
@@ -578,7 +583,7 @@
     <div class="l"><h2>Porozmawiajmy</h2></div>
     <div class="r">
       <p class="lead">Szukasz kogoś do zespołu albo projektu? Napisz, odpiszę w ciągu 2 dni. Pracuję zdalnie albo na miejscu w Poznaniu.</p>
-      <div class="row"><a class="btn dark" href="mailto:j.zamojta@gmail.com"><svg class="ico"><use href="#i-mail"/></svg>Napisz maila <svg class="ico"><use href="#i-arrow"/></svg></a><a class="btn" href="https://www.linkedin.com/in/joannazamojta/">LinkedIn <svg class="ico"><use href="#i-out"/></svg></a></div>
+      <div class="row"><a class="btn lg dark ico-l" href="mailto:j.zamojta@gmail.com"><svg class="ico"><use href="#i-mail"/></svg>Napisz maila</a><a class="btn lg ico-r" href="https://www.linkedin.com/in/joannazamojta/">LinkedIn <svg class="ico"><use href="#i-out"/></svg></a></div>
     </div>
   </div>
   </section>
@@ -1044,13 +1049,6 @@
     document.documentElement.classList.remove('gsap-hero');
     gsap.to('.hero h1 .aside-in',{x:function(){return innerWidth*.25},autoAlpha:0,ease:'none',
       scrollTrigger:{trigger:'.hero h1',start:'top 20%',end:'center top',scrub:.8,invalidateOnRefresh:true}});
-    var cta=document.querySelector('.hero-cta');
-    var lead=document.querySelector('.hero-lead');
-    gsap.to(cta,{x:function(){var l=cta.offsetParent.getBoundingClientRect().left+cta.offsetLeft;return innerWidth/2-(l+cta.offsetWidth/2)},
-      y:function(){return -(cta.offsetTop-lead.offsetTop)},ease:'power1.inOut',
-      scrollTrigger:{trigger:lead,start:'clamp(top 45%)',end:'bottom 15%',scrub:.8,invalidateOnRefresh:true}});
-    gsap.to('.hero-lead',{x:function(){return innerWidth*.4},autoAlpha:0,ease:'none',
-      scrollTrigger:{trigger:'.hero-lead',start:'clamp(top 45%)',end:'bottom 25%',scrub:.8,invalidateOnRefresh:true}});
     show();
     gsap.from(b,{scale:0,opacity:0,duration:1.2,ease:'back.out(1.6)',delay:.3});
     gsap.from(b.querySelector('svg'),{rotation:-300,duration:1.6,ease:'power3.out',delay:.3,transformOrigin:'50% 50%'});
